@@ -14,11 +14,13 @@ const { posts } = Astro.props;
     <ul class="post-list">
       {posts.map((post) => (
         <li class="post-list-item">
-          <h2><a href={postHref(post)}>{post.data.title}</a></h2>
-          <p>{post.data.description}</p>
+          <a class="post-preview" href={postHref(post)}>
+            <h2>{post.data.title}</h2>
+            <p>{post.data.description}</p>
+          </a>
           <div class="post-meta">
-            <time datetime={post.data.date}>{post.data.date}</time>
             <TagLinks tags={post.data.tags} />
+            <time datetime={post.data.date}>{post.data.date}</time>
           </div>
         </li>
       ))}

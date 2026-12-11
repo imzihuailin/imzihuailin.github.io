@@ -4,11 +4,13 @@ import PostList from '../components/PostList.astro';
 import { getPosts } from '../posts';
 
 const posts = await getPosts();
+const postCount = new Intl.NumberFormat('zh-CN').format(posts.length);
 ---
 
 <Base current="home">
-  <header class="page-heading">
+  <header class="page-heading home-heading">
     <h1>文章</h1>
   </header>
+  {posts.length > 0 && <p class="post-count">{postCount} 篇文章</p>}
   <PostList posts={posts} />
 </Base>

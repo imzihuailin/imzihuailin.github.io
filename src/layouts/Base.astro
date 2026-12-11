@@ -22,11 +22,11 @@ const repository = 'https://github.com/imzihuailin/imzihuailin.github.io';
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="color-scheme" content="dark" />
-    <meta name="theme-color" content="#13151c" />
+    <meta name="theme-color" content="#151816" />
     <meta name="description" content={description} />
     <title>{title ? `${title} · zihuailin` : 'zihuailin'}</title>
   </head>
-  <body>
+  <body class:list={{ 'site-home': current === 'home' }}>
     <a class="skip-link" href="#main">跳到正文</a>
     <div class="shell">
       <header class="site-header">

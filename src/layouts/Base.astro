@@ -1,0 +1,53 @@
+---
+import '../styles/site.css';
+
+interface Props {
+  title?: string;
+  description?: string;
+  current?: 'home' | 'tags' | 'about';
+}
+
+const { title, description = 'zihuailin 的个人博客', current } = Astro.props;
+const navigation = [
+  { id: 'home', href: '/', label: '首页' },
+  { id: 'tags', href: '/tags/', label: '标签' },
+  { id: 'about', href: '/about/', label: '关于' },
+] as const;
+const repository = 'https://github.com/imzihuailin/imzihuailin.github.io';
+---
+
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="color-scheme" content="dark" />
+    <meta name="theme-color" content="#13151c" />
+    <meta name="description" content={description} />
+    <title>{title ? `${title} · zihuailin` : 'zihuailin'}</title>
+  </head>
+  <body>
+    <a class="skip-link" href="#main">跳到正文</a>
+    <div class="shell">
+      <header class="site-header">
+        <a class="wordmark" href="/">zihuailin</a>
+        <nav aria-label="主导航">
+          {
+            navigation.map(({ id, href, label }) => (
+              <a href={href} aria-current={current === id ? 'page' : undefined}>{label}</a>
+            ))
+          }
+        </nav>
+      </header>
+
+      <main id="main" tabindex="-1">
+        <slot />
+      </main>
+
+      <footer class="site-footer">
+        <span>zihuailin</span>
+        <a href={repository}>GitHub 源码</a>
+      </footer>
+    </div>
+  </body>
+</html>

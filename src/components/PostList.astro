@@ -1,0 +1,29 @@
+---
+import { postHref, type Post } from '../posts';
+import TagLinks from './TagLinks.astro';
+
+interface Props {
+  posts: Post[];
+}
+
+const { posts } = Astro.props;
+---
+
+{
+  posts.length ? (
+    <ul class="post-list">
+      {posts.map((post) => (
+        <li class="post-list-item">
+          <h2><a href={postHref(post)}>{post.data.title}</a></h2>
+          <p>{post.data.description}</p>
+          <div class="post-meta">
+            <time datetime={post.data.date}>{post.data.date}</time>
+            <TagLinks tags={post.data.tags} />
+          </div>
+        </li>
+      ))}
+    </ul>
+  ) : (
+    <p class="empty-state">暂无文章</p>
+  )
+}

@@ -1,0 +1,17 @@
+---
+import { tagHref } from '../posts';
+
+interface Props {
+  tags: string[];
+}
+
+const tags = [...new Set(Astro.props.tags)];
+---
+
+{
+  tags.length > 0 && (
+    <ul class="tag-links" aria-label="文章标签">
+      {tags.map((tag) => <li><a href={tagHref(tag)}>{tag}</a></li>)}
+    </ul>
+  )
+}

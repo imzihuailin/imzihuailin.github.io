@@ -1,0 +1,23 @@
+---
+import Base from '../../layouts/Base.astro';
+import { getPosts, groupByTag, tagHref } from '../../posts';
+
+const tags = groupByTag(await getPosts());
+---
+
+<Base title="标签" current="tags">
+  <header class="page-heading">
+    <h1>标签</h1>
+  </header>
+  {
+    tags.length ? (
+      <ul class="tag-index">
+        {tags.map(([tag, posts]) => (
+          <li><a href={tagHref(tag)}>{tag}<span>{posts.length} 篇</span></a></li>
+        ))}
+      </ul>
+    ) : (
+      <p class="empty-state">暂无标签</p>
+    )
+  }
+</Base>

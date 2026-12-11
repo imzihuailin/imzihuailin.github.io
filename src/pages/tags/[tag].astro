@@ -1,0 +1,27 @@
+---
+import Base from '../../layouts/Base.astro';
+import PostList from '../../components/PostList.astro';
+import { getPosts, groupByTag, tagId, type Post } from '../../posts';
+
+export async function getStaticPaths() {
+  return groupByTag(await getPosts()).map(([tag, posts]) => ({
+    params: { tag: tagId(tag) },
+    props: { tag, posts },
+  }));
+}
+
+interface Props {
+  tag: string;
+  posts: Post[];
+}
+
+const { tag, posts } = Astro.props;
+---
+
+<Base title={tag}>
+  <header class="page-heading">
+    <a class="parent-link" href="/tags/">全部标签</a>
+    <h1>{tag}</h1>
+  </header>
+  <PostList posts={posts} />
+</Base>
